@@ -478,11 +478,15 @@ export function WatermarkForm({ campuses, cellChurches, logoUrl }: WatermarkForm
     const isCell = organizationType === 'cellChurch';
 
     // A midweek campus export defaults to the campuses that run midweek services;
-    // every other export defaults to all eligible organisations.
+    // a Sunday export skips campuses flagged `hasSunday: false` (e.g. Ibadan, whose
+    // Sunday services split into Eleyele and Ring Road); every other export defaults
+    // to all eligible organisations.
     const preselectCampuses =
       serviceType === 'midweek'
         ? eligibleCampuses.filter((o) => o.hasMidweek)
-        : eligibleCampuses;
+        : serviceType === 'sunday'
+          ? eligibleCampuses.filter((o) => o.hasSunday !== false)
+          : eligibleCampuses;
     setSelectedCampusIds(new Set(preselectCampuses.map((o) => o.id)));
     setSelectedCellChurchIds(new Set(eligibleCellChurches.map((o) => o.id)));
 

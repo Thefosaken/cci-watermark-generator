@@ -63,6 +63,8 @@
     "address": "Celebr8 Centre, Eden Parks & Gardens",
     "sundayAddress": "Celebr8 Centre, Eden Parks & Gardens",
     "midweekAddress": "Celebr8 Centre, Eden Parks & Gardens",
+    "hasMidweek": true,
+    "hasSunday": false,
     "country": "Nigeria",
     "region": "FCT",
     "active": true
@@ -353,7 +355,6 @@
     "address": "Celebr8 Centre, Sango-Eleyele Road",
     "sundayAddress": "Celebr8 Centre, Sango-Eleyele Road",
     "midweekAddress": "Celebr8 Centre, Sango-Eleyele Road",
-    "hasMidweek": true,
     "country": "Nigeria",
     "region": "Oyo",
     "active": true
@@ -366,6 +367,7 @@
     "sundayAddress": "Celebr8 Centre, Sango-Eleyele Road",
     "midweekAddress": "Celebr8 Centre, Sango-Eleyele Road",
     "hasMidweek": true,
+    "hasSunday": false,
     "country": "Nigeria",
     "region": "Oyo",
     "active": true
@@ -618,6 +620,7 @@
     "sundayAddress": "Celebr8 Centre, Olu Obasanjo Road",
     "midweekAddress": "Celebr8 Centre, Olu Obasanjo Road",
     "hasMidweek": true,
+    "hasSunday": false,
     "country": "Nigeria",
     "region": "Rivers",
     "active": true
@@ -629,7 +632,6 @@
     "address": "Mauve 21 Events Centre, MKO Abiola Way",
     "sundayAddress": "Mauve 21 Events Centre, MKO Abiola Way",
     "midweekAddress": "Mauve 21 Events Centre, MKO Abiola Way",
-    "hasMidweek": true,
     "country": "Nigeria",
     "region": "Oyo",
     "active": true
@@ -674,7 +676,6 @@
     "address": "Celebr8 Centre, Eden Park & Garden",
     "sundayAddress": "Celebr8 Centre, Eden Park & Garden",
     "midweekAddress": "Celebr8 Centre, Eden Park & Garden",
-    "hasMidweek": true,
     "country": "Nigeria",
     "region": "FCT",
     "active": true

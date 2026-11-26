@@ -10,6 +10,8 @@ export interface Campus {
   sundayAddress?: string;
   midweekAddress?: string;
   hasMidweek?: boolean;
+  /** `false` keeps the campus out of the Sunday bulk-export default selection (it can still be ticked manually). */
+  hasSunday?: boolean;
   sundayServices?: string[];
   country?: string;
   region?: string;

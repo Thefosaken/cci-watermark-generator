@@ -77,7 +77,7 @@ export function WatermarkForm({ campuses, cellChurches, logoUrl }: WatermarkForm
   // orgKey ('campus:id' or 'cell:id'). Holds only edited values; reset on open.
   const [addressOverrides, setAddressOverrides] = useState<Record<string, string>>({});
   const [topicOverrides, setTopicOverrides] = useState<Record<string, string>>({});
-  const [selectedSundayService, setSelectedSundayService] = useState<string>('First Service');
+  const [selectedSundayService, setSelectedSundayService] = useState<string>('1st Service');
 
   const logoRef = useRef<HTMLImageElement | null>(null);
   const eventLogoRef = useRef<HTMLImageElement | null>(null);
@@ -286,7 +286,7 @@ export function WatermarkForm({ campuses, cellChurches, logoUrl }: WatermarkForm
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [eventBgColor, eventLogoScale, eventBgImage, eventAlign, eventPreviewTick, eventBoxColor, eventUnclipTop, eventShowTopBox, eventLogoOffsetX, eventLogoOffsetY]);
 
-  // Live preview when switching Sunday service (e.g. First Service <-> Second Service)
+  // Live preview when switching Sunday service (e.g. 1st Service <-> 2nd Service)
   useEffect(() => {
     if (serviceType === 'sunday' && activeSundayServices.length > 0 && portraitPreview && !isGenerating && canGenerate) {
       const timer = setTimeout(() => {
@@ -1751,7 +1751,7 @@ export function WatermarkForm({ campuses, cellChurches, logoUrl }: WatermarkForm
                             {activeSundayServices.length > 1 ? 'Archive All Services to ZIP' : 'Archive to ZIP'}
                           </div>
                           <div className="text-[12px] text-[var(--text-muted)]">
-                            {activeSundayServices.length > 1 ? 'Includes First & Second Service' : 'Compressed folder'}
+                            {activeSundayServices.length > 1 ? 'Includes 1st & 2nd Service' : 'Compressed folder'}
                           </div>
                         </div>
                       </button>

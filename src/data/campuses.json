@@ -381,8 +381,8 @@
     "midweekAddress": "Celebr8 Centre HQ, Vori Close, Acme Rd",
     "hasMidweek": true,
     "sundayServices": [
-      "First Service",
-      "Second Service"
+      "1st Service",
+      "2nd Service"
     ],
     "country": "Nigeria",
     "region": "Lagos",

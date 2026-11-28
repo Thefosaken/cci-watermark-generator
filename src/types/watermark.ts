@@ -47,6 +47,8 @@ export interface WatermarkPayload {
   eventAlign?: EventAlign;
   eventBoxColor?: string;
   eventUnclipTop?: boolean;
+  /** Special Event only: draw the event box above the tile. Defaults to true. */
+  eventShowTopBox?: boolean;
   eventLogoOffsetX?: number;
   eventLogoOffsetY?: number;
 }

@@ -50,6 +50,7 @@ export function WatermarkForm({ campuses, cellChurches, logoUrl }: WatermarkForm
   const [eventAlign, setEventAlign] = useState<EventAlign>('center-center');
   const [eventBoxColor, setEventBoxColor] = useState('#d71921');
   const [eventUnclipTop, setEventUnclipTop] = useState(false);
+  const [eventShowTopBox, setEventShowTopBox] = useState(true);
   const [eventLogoOffsetX, setEventLogoOffsetX] = useState(0);
   const [eventLogoOffsetY, setEventLogoOffsetY] = useState(0);
   const NUDGE_STEP = 5;
@@ -202,6 +203,7 @@ export function WatermarkForm({ campuses, cellChurches, logoUrl }: WatermarkForm
         eventAlign,
         eventBoxColor,
         eventUnclipTop,
+        eventShowTopBox,
         eventLogoOffsetX,
         eventLogoOffsetY,
       };
@@ -282,7 +284,7 @@ export function WatermarkForm({ campuses, cellChurches, logoUrl }: WatermarkForm
       return () => clearTimeout(timer);
     }
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [eventBgColor, eventLogoScale, eventBgImage, eventAlign, eventPreviewTick, eventBoxColor, eventUnclipTop, eventLogoOffsetX, eventLogoOffsetY]);
+  }, [eventBgColor, eventLogoScale, eventBgImage, eventAlign, eventPreviewTick, eventBoxColor, eventUnclipTop, eventShowTopBox, eventLogoOffsetX, eventLogoOffsetY]);
 
   // Live preview when switching Sunday service (e.g. First Service <-> Second Service)
   useEffect(() => {
@@ -358,6 +360,7 @@ export function WatermarkForm({ campuses, cellChurches, logoUrl }: WatermarkForm
           eventAlign,
           eventBoxColor,
           eventUnclipTop,
+          eventShowTopBox,
           eventLogoOffsetX,
           eventLogoOffsetY,
         };
@@ -633,6 +636,7 @@ export function WatermarkForm({ campuses, cellChurches, logoUrl }: WatermarkForm
                   eventAlign,
                   eventBoxColor,
                   eventUnclipTop,
+                  eventShowTopBox,
                   eventLogoOffsetX,
                   eventLogoOffsetY,
                 };
@@ -712,6 +716,7 @@ export function WatermarkForm({ campuses, cellChurches, logoUrl }: WatermarkForm
                 eventAlign,
                 eventBoxColor,
                 eventUnclipTop,
+                eventShowTopBox,
                 eventLogoOffsetX,
                 eventLogoOffsetY,
               };
@@ -850,6 +855,7 @@ export function WatermarkForm({ campuses, cellChurches, logoUrl }: WatermarkForm
                   eventAlign,
                   eventBoxColor,
                   eventUnclipTop,
+                  eventShowTopBox,
                   eventLogoOffsetX,
                   eventLogoOffsetY,
                 };
@@ -937,6 +943,7 @@ export function WatermarkForm({ campuses, cellChurches, logoUrl }: WatermarkForm
                 eventAlign,
                 eventBoxColor,
                 eventUnclipTop,
+                eventShowTopBox,
                 eventLogoOffsetX,
                 eventLogoOffsetY,
               };
@@ -1082,6 +1089,30 @@ export function WatermarkForm({ campuses, cellChurches, logoUrl }: WatermarkForm
 
           {serviceType === 'event' && (
             <div className="space-y-5 border-t border-[var(--border)] pt-5 mt-5">
+              <div className="flex items-center justify-between">
+                <div>
+                  <span className="text-[12px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">Event Box</span>
+                  <p className="text-[11px] text-[var(--text-faint)] mt-0.5">The box above the red tile with your event logo. Turn it off to use the standard-size tile.</p>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={eventShowTopBox}
+                  aria-label="Show event box"
+                  onClick={() => setEventShowTopBox(!eventShowTopBox)}
+                  className={`relative w-11 h-6 rounded-full transition-colors shrink-0 ${
+                    eventShowTopBox ? 'bg-[var(--brand-red)]' : 'bg-[var(--border)]'
+                  }`}
+                >
+                  <span
+                    className={`absolute top-0.5 left-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform ${
+                      eventShowTopBox ? 'translate-x-5' : 'translate-x-0'
+                    }`}
+                  />
+                </button>
+              </div>
+
+              {eventShowTopBox && (<>
               <div className="space-y-2">
                 <label className="block text-[12px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">Event Logo</label>
                 <div className={`relative group cursor-pointer border border-dashed border-[var(--border-strong)] hover:border-[var(--brand-red)] rounded-[12px] transition-colors flex flex-col items-center justify-center bg-[var(--surface-subtle)] hover:bg-[var(--surface)] overflow-hidden ${eventLogo ? 'h-[140px] p-2' : 'p-4 min-h-[120px]'}`}>
@@ -1221,6 +1252,7 @@ export function WatermarkForm({ campuses, cellChurches, logoUrl }: WatermarkForm
                   </div>
                 </div>
               </div>
+              </>)}
 
               <div className="space-y-2 relative">
                 <label className="block text-[12px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">Box & Strip Color</label>
@@ -1316,6 +1348,7 @@ export function WatermarkForm({ campuses, cellChurches, logoUrl }: WatermarkForm
                 )}
               </div>
 
+              {eventShowTopBox && (<>
               <div className="grid grid-cols-2 gap-4">
                 <div className="space-y-2 relative">
                   <label className="block text-[12px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">Background</label>
@@ -1489,6 +1522,7 @@ export function WatermarkForm({ campuses, cellChurches, logoUrl }: WatermarkForm
                   )}
                 </div>
               </div>
+              </>)}
             </div>
           )}
         </div>

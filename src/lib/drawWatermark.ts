@@ -43,7 +43,10 @@ export async function renderWatermark(
 
   // Special Event uses a smaller red tile so the event-logo box can sit on
   // top without crowding; Sunday and Midweek keep the original proportions.
-  const layoutSet = payload.serviceType === 'event' ? EVENT_LAYOUTS : LAYOUTS;
+  // When the event box is switched off, the event falls back to the full-size
+  // Sunday/Midweek tile.
+  const showEventTopBox = payload.serviceType === 'event' && payload.eventShowTopBox !== false;
+  const layoutSet = showEventTopBox ? EVENT_LAYOUTS : LAYOUTS;
   const layout = layoutSet[orientation] as LayoutConfig;
   const scale = 3; // 3x = portrait 3240×4050 / landscape 5760×3240 — print quality
 
@@ -66,7 +69,7 @@ export async function renderWatermark(
   drawServiceText(ctx, layout, payload.serviceType, payload.topic, payload.serviceName);
   drawAddressText(ctx, layout, payload.address);
 
-  if (isEvent) {
+  if (showEventTopBox) {
     drawEventLogo(ctx, layout, eventLogoImage, payload, eventBgImage, unclipTop);
   }
 

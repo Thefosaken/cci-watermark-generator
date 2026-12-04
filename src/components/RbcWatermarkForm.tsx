@@ -54,6 +54,19 @@ function Segmented<T extends string | number>({ label, value, options, onChange 
   );
 }
 
+function DownloadIcon() {
+  return (
+    <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 3v12" />
+      <path d="m7 10 5 5 5-5" />
+      <path d="M5 21h14" />
+    </svg>
+  );
+}
+
+const primaryButtonClass =
+  'w-full h-12 inline-flex items-center justify-center gap-2 rounded-xl bg-[var(--brand-red)] hover:bg-[var(--brand-red-dark)] disabled:opacity-60 disabled:cursor-wait text-white text-[15px] font-semibold shadow-sm transition-colors active:scale-[0.98]';
+
 const inputClass =
   'w-full h-11 px-3.5 rounded-xl bg-[var(--surface)] border border-[var(--border)] text-[15px] text-[var(--text)] placeholder:text-[var(--text-faint)] focus:outline-none focus:border-[var(--brand-red)] transition-colors';
 
@@ -69,13 +82,21 @@ export function RbcWatermarkForm() {
   const [isZipping, setIsZipping] = useState<boolean>(false);
   const [error, setError] = useState<string | null>(null);
   const previewsRef = useRef<Previews>({});
+  const centreInputRef = useRef<HTMLInputElement>(null);
+  const [needsName, setNeedsName] = useState<boolean>(false);
+
+  function requireName(): boolean {
+    if (centre.trim()) return true;
+    setNeedsName(true);
+    centreInputRef.current?.focus();
+    return false;
+  }
 
   function addressFor(d: RbcDay): string {
     return perDay ? dayAddresses[d - 1] : address;
   }
 
   const currentAddress = addressFor(day);
-  const canDownload = centre.trim().length > 0;
 
   useEffect(() => {
     let cancelled = false;
@@ -123,13 +144,13 @@ export function RbcWatermarkForm() {
 
   async function handleDownloadOne(orientation: RbcOrientation) {
     const preview = previews[orientation];
-    if (!preview || !canDownload) return;
+    if (!requireName() || !preview) return;
     const { saveAs } = await import('file-saver');
     saveAs(preview.blob, rbcFilename(centre, day, session, orientation));
   }
 
   async function handleDownloadAll() {
-    if (!canDownload) return;
+    if (!requireName()) return;
     setIsZipping(true);
     setError(null);
     try {
@@ -188,12 +209,19 @@ export function RbcWatermarkForm() {
           </label>
           <input
             id="rbc-centre"
-            className={inputClass}
+            className={`${inputClass} ${needsName ? 'border-[var(--brand-red)]' : ''}`}
             placeholder="e.g. Berlin"
             value={centre}
-            onChange={(e) => setCentre(e.target.value)}
+            ref={centreInputRef}
+            onChange={(e) => {
+              setCentre(e.target.value);
+              if (e.target.value.trim()) setNeedsName(false);
+            }}
             autoComplete="off"
           />
+          {needsName && (
+            <p className="text-[13px] font-semibold text-[var(--brand-red)]">Enter your centre name to download.</p>
+          )}
           <p className="text-[13px] text-[var(--text-faint)]">
             Shows as <span className="font-semibold text-[var(--text-muted)]">{rbcCityLabel(centre || 'Your city')}</span>
           </p>
@@ -250,18 +278,35 @@ export function RbcWatermarkForm() {
           options={SESSIONS.map((s) => ({ value: s, label: `${RBC_SESSION_LABELS[s]} Session` }))}
         />
 
-        <div className="space-y-2 pt-2 border-t border-[var(--border)]">
+        <div className="space-y-3 pt-4 border-t border-[var(--border)]">
+          <span className="block text-[12px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">
+            Download · Day {day} · {RBC_SESSION_LABELS[session]} Session
+          </span>
+          <div className="grid grid-cols-2 gap-2">
+            {ORIENTATIONS.map((o) => (
+              <button
+                key={o}
+                type="button"
+                onClick={() => handleDownloadOne(o)}
+                disabled={isRendering || !previews[o]}
+                className={primaryButtonClass}
+              >
+                <DownloadIcon />
+                {o === 'landscape' ? 'Landscape' : 'Portrait'}
+              </button>
+            ))}
+          </div>
           <button
             type="button"
             onClick={handleDownloadAll}
-            disabled={!canDownload || isZipping}
-            className="w-full h-12 rounded-xl bg-[var(--brand-red)] hover:bg-[var(--brand-red-dark)] disabled:bg-[var(--disabled)] text-white text-[15px] font-semibold transition-colors active:scale-[0.98]"
+            disabled={isZipping}
+            className="w-full h-12 inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[var(--brand-red)] text-[var(--brand-red)] hover:bg-[var(--brand-red-soft)] disabled:opacity-60 disabled:cursor-wait text-[15px] font-semibold transition-colors active:scale-[0.98]"
           >
-            {isZipping ? 'Building ZIP…' : 'Download all days & sessions (ZIP)'}
+            <DownloadIcon />
+            {isZipping ? 'Building ZIP…' : 'All days & sessions (ZIP)'}
           </button>
           <p className="text-[13px] text-[var(--text-faint)]">
-            12 PNGs, sorted into DAY 1–3 › Morning / Evening Session folders.
-            {!canDownload && ' Enter your centre name first.'}
+            The ZIP has all 12 PNGs, sorted into DAY 1–3 › Morning / Evening Session folders.
           </p>
         </div>
       </section>
@@ -275,14 +320,6 @@ export function RbcWatermarkForm() {
                 <h3 className="text-[14px] font-semibold text-[var(--text)] capitalize">
                   {o} <span className="font-normal text-[var(--text-faint)]">{o === 'landscape' ? '1620×1080' : '2400×3000'}</span>
                 </h3>
-                <button
-                  type="button"
-                  onClick={() => handleDownloadOne(o)}
-                  disabled={!preview || !canDownload || isRendering}
-                  className="h-9 px-4 rounded-full border border-[var(--border)] bg-[var(--surface-subtle)] hover:border-[var(--border-strong)] disabled:text-[var(--disabled)] text-[13px] font-semibold text-[var(--text)] transition-colors"
-                >
-                  Download PNG
-                </button>
               </div>
               <div
                 className={`relative rounded-xl overflow-hidden bg-[#3d5a78] ${o === 'landscape' ? 'aspect-[1620/1080]' : 'aspect-[4/5]'}`}
@@ -302,6 +339,15 @@ export function RbcWatermarkForm() {
                   />
                 )}
               </div>
+              <button
+                type="button"
+                onClick={() => handleDownloadOne(o)}
+                disabled={isRendering || !preview}
+                className={primaryButtonClass}
+              >
+                <DownloadIcon />
+                Download {o === 'landscape' ? 'Landscape' : 'Portrait'} PNG
+              </button>
             </div>
           );
         })}

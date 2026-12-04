@@ -1,7 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  async rewrites() {
+    // Streaming centres are told to visit /RBC; routes are case-sensitive.
+    return [{ source: "/RBC", destination: "/rbc" }];
+  },
 };
 
 export default nextConfig;
